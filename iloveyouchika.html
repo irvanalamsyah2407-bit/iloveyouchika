@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Ucapan Ulang Tahun Chika</title>
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+
+		body,
+		html {
+			margin: 0;
+			padding: 0;
+			height: 100%;
+			font-family: 'Comic Neue', cursive;
+			background: #fff0f5;
+			overflow: hidden;
+		}
+
+		#container {
+			position: relative;
+			width: 100%;
+			height: 100vh;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			flex-direction: column;
+			text-align: center;
+		}
+
+		#messageBox {
+			max-width: 700px;
+			padding: 25px;
+			border-radius: 15px;
+			background: #ffe4e1;
+			box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+			display: none;
+			position: relative;
+			z-index: 2;
+			overflow: hidden;
+		}
+
+		.highlight {
+			background: #ffb6c1;
+			border-radius: 3px;
+			font-weight: 700;
+		}
+
+		button#nextBtn {
+			background: #ff69b4;
+			border: none;
+			padding: 12px 25px;
+			border-radius: 25px;
+			color: white;
+			font-size: 1.2rem;
+			cursor: pointer;
+			transition: 0.3s;
+			margin-top: 15px;
+			z-index: 2;
+		}
+
+		button#nextBtn:hover {
+			background: #ff1493;
+		}
+
+		#closingMessage {
+			display: none;
+			font-size: 1.3rem;
+			font-weight: 700;
+			margin-top: 20px;
+		}
+
+		#messageContainer {
+			max-height: 60vh;
+			overflow-y: auto;
+			padding-right: 10px;
+		}
+
+		/* Heart animation */
+		.heart {
+			position: absolute;
+			width: 20px;
+			height: 20px;
+			background: #ff69b4;
+			transform: rotate(45deg);
+			border-radius: 0 50% 50% 0;
+			opacity: 0.7;
+			animation: float 6s linear infinite;
+		}
+
+		.heart:before,
+		.heart:after {
+			content: "";
+			position: absolute;
+			width: 20px;
+			height: 20px;
+			background: #ff69b4;
+			border-radius: 50%;
+		}
+
+		.heart:before {
+			top: -10px;
+			left: 0;
+		}
+
+		.heart:after {
+			top: 0;
+			left: 10px;
+		}
+
+		@keyframes float {
+			0% {
+				transform: translateY(100vh) scale(1) rotate(45deg);
+				opacity: 0.7;
+			}
+
+			50% {
+				transform: translateY(50vh) scale(1.3) rotate(45deg);
+				opacity: 1;
+			}
+
+			100% {
+				transform: translateY(-10vh) scale(1) rotate(45deg);
+				opacity: 0;
+			}
+		}
+
+		/* Sticky note animation */
+		.sticky {
+			opacity: 0;
+			transform: translateX(-100%);
+			transition: all 0.8s ease;
+			background: #fff0f5;
+			padding: 20px;
+			margin-bottom: 15px;
+			border-radius: 15px;
+			box-shadow: 3px 3px 12px rgba(0, 0, 0, 0.2);
+		}
+
+		.sticky.show {
+			opacity: 1;
+			transform: translateX(0);
+		}
+
+		.sticky.alt {
+			transform: translateX(100%);
+		}
+	</style>
+</head>
+
+<body>
+	<canvas id="confetti-canvas"></canvas>
+	<div id="container">
+		<h1>Ada pesan spesial untukmu, <span class="highlight">Chika</span> 💌</h1>
+		<div id="messageBox">
+			<div id="messageContainer"></div>
+			<button id="nextBtn">Next ➡️</button>
+			<div id="closingMessage">
+				Selamat ulang tahun, Chika🎂🥳.<br>
+				I love you today, I love you tomorrow, I love you everyday,<br>
+				I love you <span class="highlight">Chika Aurellie Annisa Balqis Budiono🩷</span>
+			</div>
+		</div>
+	</div>
+
+	<audio id="bgMusic" src="https://cdn.pixabay.com/download/audio/2022/11/01/audio_415f1a69e3.mp3?filename=relaxing-piano-11666.mp3" preload="auto" loop></audio>
+
+	<script>
+		// HEARTS
+		for (let i = 0; i < 30; i++) { let h = document.createElement('div');
+			h.className = 'heart';
+			h.style.left = Math.random() * 100 + 'vw';
+			h.style.animationDuration = (4 + Math.random() * 4) + 's';
+			h.style.width = (10 + Math.random() * 20) + 'px';
+			h.style.height = h.style.width;
+			document.body.appendChild(h); }
+
+		// PARAGRAF UCAPAN LENGKAP
+		const paragraphs = [
+			`Untuk Chika Aurellie Annisa Balqis Budiono🩷\n\nSelamat ulang tahun Chika, Hari ini adalah hari yang sangat spesial, bukan cuma buat kamu tapi juga buat aku. Karena di hari inilah seseorang yang sekarang punya tempat penting di hidupku lahir ke dunia. Mungkin bagi banyak orang ulang tahun hanyalah satu hari tambahan setiap tahun, tapi buat aku hari ini terasa lebih berarti karena ini adalah hari yang membuat kamu ada di dunia, dan akhirnya membuat kita bisa bertemu.\n\nKadang aku masih suka berpikir tentang bagaimana semua ini bisa terjadi. Dari sekian banyak orang di dunia, dari sekian banyak tempat, kita justru pertama kali bertemu di sebuah game. Kita bertemu di Roblox, sesuatu yang awalnya mungkin cuma tempat orang bermain, bersenang-senang, atau sekadar mengisi waktu. Tapi dari tempat yang sederhana itu justru muncul sebuah cerita yang tidak pernah aku bayangkan sebelumnya.`,
+			`Yang lebih lucu lagi, kita bahkan bertemu di podcast TMO di Roblox. Kalau dipikir sekarang rasanya seperti sesuatu yang aneh, konyol tapi juga seru. Bayangin aja, dari podcast di dalam game, dari sekadar interaksi virtual, akhirnya kita bisa saling mengenal lebih jauh. Kadang aku benar-benar merasa dunia punya cara yang unik untuk mempertemukan orang.`,
+			`Aku sering berpikir, kalau waktu itu aku tidak membuka Roblox, atau tidak masuk ke server itu, atau mungkin tidak ikut di situ, mungkin cerita ini tidak akan pernah ada. Tapi kenyataannya kita dipertemukan di sana, dan dari situ semuanya mulai berjalan pelan-pelan.`,
+			`Awalnya mungkin cuma ngobrol biasa karena memang penasaran. Lalu lama-lama jadi sering ngobrol. Dari yang awalnya cuma kenal sebagai orang di virtual, lama-lama jadi seseorang yang benar-benar aku kenal dan pedulikan. Perubahan itu terjadi secara perlahan, tapi terasa sangat nyata.`,
+			`Chika, ada banyak hal tentang kamu yang aku hargai sejak pertama kali kita semakin dekat. Salah satunya adalah bagaimana kamu selalu memperlakukan aku dengan baik. Kadang kamu melakukan hal-hal yang mungkin menurutmu sederhana, tapi buat aku justru sangat berarti.`,
+			`Aku masih ingat waktu kamu pertama kali menjemput aku. Momen itu mungkin terlihat kecil dari luar, tapi buat aku itu sangat berkesan. Rasanya seperti ada seseorang yang benar-benar mau meluangkan waktunya untuk aku. Padahal disitu aku modal nekat dengan bawa uang seadanya dan aku sadar bahwa hanya dengan bawa uang segitu pasti kurang, tapi kamu tanpa ada rasa ilfeel kamu yang bayar minuman di First Date kita dan jujur aku ngerasa gaenak banget san sangat amat berhutang budi sama kamu. Ada rasa hangat yang sulit dijelaskan, seperti merasa diperhatikan dengan cara yang tulus.`,
+			`Lalu ada juga momen ketika kamu mengajariku menyetir mobil. Jujur saja, waktu itu aku benar-benar gerogi dan masi belum bisa tenang saat tangan aku menyentuh setir mobil. Tapi kamu tetap sabar mengajariku dari awal. Kamu tidak terburu-buru, tidak membuat aku merasa bodoh, dan terus membimbing sampai akhirnya aku bisa PARKIR MUNDUR.`,
+			`Bahkan sekarang aku sudah bisa parkir mundur juga, sesuatu yang dulu terasa sulit sekali. Kalau dipikir sekarang kemampuan kecil itu sebenarnya ada karena kamu mau meluangkan waktu untuk mengajariku. Hal seperti itu mungkin tidak selalu disadari, tapi buat aku itu sangat berarti.`,
+			`Ada juga satu hal tentang kamu yang kadang membuat aku merasa heran tapi juga senang. Kamu sering bilang kalau kamu tipe orang yang gampang capek. Tapi setiap kali kita jalan bareng, kamu selalu mau jalan kaki cukup jauh. Padahal secara logika harusnya kamu yang paling cepat merasa lelah.`,
+			`Kadang aku sampai berpikir sendiri, ini sebenarnya kamu capek atau tidak. Tapi kamu tetap berjalan, tetap menemani, tetap menikmati waktu itu. Dan entah kenapa hal kecil seperti itu membuat aku merasa bahwa waktu yang kita habiskan bersama memang berarti.`,
+			`Aku juga sangat suka saat kita nonton bareng. Walaupun kita tidak selalu berada di tempat yang sama dan kadang cuma lewat Discord, rasanya tetap dekat. Kita bisa menonton sesuatu yang sama, kadang kita ketawa, kadang kita WAH WOH WAH WOH, tapi jujur pasti kamu merasa jengkel saat aku ketiduran kan hehe.`,
+			`Hal sederhana seperti itu sering membuat aku sadar bahwa kebersamaan tidak selalu tentang berada di tempat yang sama. Kadang cukup dengan berbagi waktu dan perhatian saja sudah cukup membuat semuanya terasa dekat.`,
+			`Dan yang paling lucu adalah ketika kita tidak sempat nonton bareng, kamu tetap menceritakan film atau cerita yang kamu tonton. Bahkan lengkap dengan spoiler-nya juga. Secara teori harusnya orang akan kesal kalau kena spoiler, tapi kalau kamu yang cerita rasanya malah seru.`,
+			`Cara kamu menceritakan sesuatu selalu terasa hidup. Kadang seperti sedang mendengarkan seseorang yang benar-benar menikmati cerita itu, jadi tanpa sadar aku juga ikut tertarik mendengarkannya.`,
+			`Aku juga sangat suka bagaimana kamu meluangkan waktu sama aku saat kita main game bareng, aku gatau kamu beneran suka main Mobile Legend atau engga, karena setiap kita main aku merasa kalau sebenarnya kamu itu bukan beneran mau main, tapi kamu cuma mau meluangkan waktu sama aku dengan cara yang aku suka padahal entah kamu suka atau tidak bermain Mobile Legend tapi aku sangat amat menghargai itu sungguh, dan belum lagi saat kita bermain yang lain, rasanya seperti hidup dan jauh makin seru kalau main nya sama kamu entah itu kita main Heartopia, Roblox dll.`,
+			`Ada juga hal lain yang selalu aku ingat tentang kamu. Kamu selalu baik kepadaku, bahkan ketika kamu tahu aku sering tidak punya uang. Kamu tidak pernah membuat aku merasa tidak nyaman atau malu. Kamu sering dengan santai membayar semuanya tanpa membuatnya menjadi masalah.`,
+			`Terima kasih banyak telah memperkenalkan aku dengan Bakso Di GBK, Velvet di CGV, Kimukatsu, Spark, Pasific Place, rental PS ruang VIP, Roti Romi, Hats, Plataran belum lagi dengan Skincare, makanan, minuman, dan rokok yang sangat amat banyak dan mahal pastinya yang sudah kamu kasi ke aku sungguh aku itu semua diluar dugaan aku bahkan aku ga nyangka bahwa aku berhak atau pantas mendapatkan kenikmatan itu semua jadi aku sangat amat berterima kasih banyak sama kamu.`,
+			`Sikap seperti itu sebenarnya tidak semua orang punya. Banyak orang mungkin akan mempermasalahkan hal-hal seperti itu, tapi kamu tidak pernah melakukannya. Kamu tetap memperlakukanku dengan normal, tetap menghargai aku sebagai seseorang.`,
+			`Dan jujur saja, aku sangat menghargai itu. Karena hal seperti itu menunjukkan bagaimana kamu sebagai pribadi.`,
+			`Chika, mungkin kamu tidak selalu sadar, tapi banyak sekali hal kecil yang kamu lakukan yang meninggalkan kesan besar buat aku. Hal-hal yang mungkin terlihat biasa saja bagi orang lain justru menjadi kenangan yang aku ingat dengan jelas.`,
+			`Mungkin aku masi belum punya banyak bahkan aku tidak punya apa-apa untuk menjadi hadiah yang diberi untukmu di hari ulang tahun mu, untuk setiap kita jalan, untuk setiap kejutan yang banyak yang selalu aku pikir dan selalu aku harap aku bisa kasih ke kamu bukan cuma di hari besar kamu tapi disetiap hari, tapi aku mau kasih tau bahwa saat ini, detik ini aku masih sangat amat berusaha untuk kasih semua nya aku untuk kamu, dan aku tau ini masi belum ada apa-apa nya dibanding semua yang kamu kasi ke aku, tapi aku mau janji bahwa aku akan berhasil bukan hanya untuk aku, tapi untuk kamu juga dan aku akan selalu berjuang untuk senyuman yang ada di paras yang manis itu.`,
+			`Di hari ulang tahunmu ini aku tidak hanya ingin mengucapkan selamat ulang tahun. Aku juga ingin mendoakan banyak hal baik untuk kamu. Aku berharap kamu selalu diberi kesehatan, diberi ketenangan hati, dan diberi kebahagiaan dalam hidupmu.`,
+			`Semoga semua usaha yang kamu lakukan membawa hasil yang baik. Semoga semua hal yang sedang kamu perjuangkan perlahan bisa tercapai. Dan semoga kamu selalu memiliki alasan untuk tersenyum di setiap hari.`,
+			`Aku juga berharap kamu selalu dikelilingi oleh orang-orang yang menghargai kamu, orang-orang yang melihat kebaikan dalam dirimu, dan orang-orang yang peduli dengan kamu.`,
+			`Kalau suatu hari nanti kamu merasa lelah atau merasa semuanya terasa berat, aku berharap kamu ingat bahwa kamu sudah berjalan sangat jauh sampai sekarang. Kamu sudah melewati banyak hal dalam hidupmu, dan itu berarti kamu adalah orang yang kuat.`,
+			`Ulang tahun bukan hanya tentang bertambahnya usia. Menurutku ulang tahun adalah pengingat bahwa kita sudah menjalani banyak cerita, banyak pengalaman, dan banyak momen yang membentuk kita menjadi diri kita yang sekarang.`,
+			`Dan di antara semua hal itu, aku merasa beruntung karena bisa menjadi bagian kecil dari cerita hidupmu.`,
+			`Chika, terima kasih karena sudah menjadi seseorang yang baik, sabar, dan tulus. Terima kasih karena sudah berbagi waktu, cerita, dan perhatian dengan aku.`,
+			`Aku sangat menghargai semua kenangan yang sudah kita lewati sejauh ini. Dari pertemuan kita yang tidak terduga di Roblox, dari podcast “Take Me Out” konyol itu, dari momen kamu menjemput aku, dari saat kamu mengajariku menyetir, dari jalan kaki bersama, sampai nonton bareng lewat Discord.`,
+			`Semua itu adalah bagian dari cerita kita yang mungkin terlihat sederhana, tapi sangat berarti buat aku.`,
+			`Hari ini adalah hari kamu, Chika. Jadi aku harap kamu menikmati hari ini dengan baik. Semoga hari ini dipenuhi dengan senyuman, tawa, dan kebahagiaan. Semoga kamu merasakan betapa berharganya dirimu bagi orang-orang di sekitarmu.`
+		];
+
+		// HIGHLIGHT CHIKA
+		function highlightText(text) { return text.replace(/Chika/g, '<span class="highlight">Chika</span>'); }
+
+		const messageContainer = document.getElementById('messageContainer');
+		const bgMusic = document.getElementById('bgMusic');
+		const nextBtn = document.getElementById('nextBtn');
+		const closingMessage = document.getElementById('closingMessage');
+		let current = 0;
+
+		function typeEffect(text) {
+			let span = document.createElement('div');
+			span.className = 'sticky';
+			span.innerHTML = '';
+			messageContainer.appendChild(span);
+			let i = 0;
+
+			function typing() {
+				if (i < text.length) {
+					let char = text.charAt(i);
+					span.innerHTML += char === '\\n' ? '<br>' : char;
+					i++;
+					setTimeout(typing, 20);
+				} else {
+					span.classList.add(current % 2 === 0 ? 'show' : 'alt');
+					messageContainer.scrollTo({ top: messageContainer.scrollHeight, behavior: 'smooth' });
+				}
+			}
+			typing();
+		}
+
+		// MULAI
+		document.getElementById('messageBox').style.display = 'block';
+		bgMusic.play();
+		typeEffect(highlightText(paragraphs[current]));
+
+		nextBtn.addEventListener('click', () => {
+			current++;
+			confetti.start();
+			if (current < paragraphs.length) {
+				typeEffect(highlightText(paragraphs[current]));
+			} else {
+				messageContainer.style.display = 'none';
+				nextBtn.style.display = 'none';
+				closingMessage.style.display = 'block';
+			}
+		});
+
+		// CONFETTI
+		const confetti = {
+			canvas: document.getElementById('confetti-canvas'),
+			ctx: null,
+			width: window.innerWidth,
+			height: window.innerHeight,
+			pieces: [],
+			maxPieces: 150,
+			colors: ['#ff69b4', '#ffb6c1', '#ff7f9c', '#ff1493', '#ffc0cb'],
+			gravity: 0.5,
+			terminalVelocity: 5,
+			drag: 0.075,
+			start() { this.ctx = this.canvas.getContext('2d');
+				this.canvas.width = this.width;
+				this.canvas.height = this.height; for (let i = 0; i < this.maxPieces; i++) { this.pieces.push(this.createPiece()); } this.update(); },
+			createPiece() { const x = Math.random() * this.width,
+					y = Math.random() * this.height - this.height,
+					rotation = Math.random() * 2 * Math.PI,
+					size = (Math.random() * 0.75 + 0.75) * 10,
+					speed = Math.random() * 3 + 2,
+					drag = this.drag,
+					gravity = this.gravity,
+					terminalVelocity = this.terminalVelocity,
+					color = this.colors[Math.floor(Math.random() * this.colors.length)]; return { x, y, rotation, size, speed, drag, gravity, terminalVelocity, color, tilt: 0, tiltSpeed: Math.random() * 0.1 + 0.05 }; },
+			update() { this.ctx.clearRect(0, 0, this.width, this.height); for (let i = 0; i < this.pieces.length; i++) { const p = this.pieces[i];
+					p.speed += p.gravity; if (p.speed > p.terminalVelocity) p.speed = p.terminalVelocity;
+					p.y += p.speed;
+					p.x += Math.sin(p.rotation) * 2;
+					p.rotation += p.tiltSpeed; if (p.y > this.height) { this.pieces[i] = this.createPiece();
+						this.pieces[i].y = -10; } this.draw(p); } requestAnimationFrame(() => this.update()); },
+			draw(p) { this.ctx.save();
+				this.ctx.fillStyle = p.color;
+				this.ctx.translate(p.x, p.y);
+				this.ctx.rotate(p.rotation);
+				this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size / 4);
+				this.ctx.restore(); }
+		};
+	</script>
+</body>
+
+</html>
